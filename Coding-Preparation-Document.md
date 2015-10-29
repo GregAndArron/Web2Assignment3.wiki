@@ -88,3 +88,4 @@ Please fill in all parts of this document ideally before you begin coding:
 |:------|:------------|:-------------------|:-------------------------------|:-------------------------|
 
 10.Sketch your database model
+![](https://github.com/GregAndArron/Web2Assignment3/blob/master/images/Database%20design.png)
