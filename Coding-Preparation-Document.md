@@ -75,6 +75,7 @@ Please fill in all parts of this document ideally before you begin coding:
 |:---------------------------------|:-------------------------------------|
 |SELECT tbl_category.description AS 'Expense', SUM(tbl_item.amount) AS 'Total'<br/>FROM tbl_item<br/>JOIN (tbl_category) USING (category_id)<br/>WHERE tbl_item.user_id='$user_id'<br/>GROUP BY tbl_category.description<br/>ORDER BY tbl_category.description ASC;<br/>|Provides lifetime totals for given user_id|
 |SELECT tbl_category.description AS 'Expense', SUM(tbl_item.amount) AS 'Total' FROM tbl_item<br/>JOIN (tbl_category) USING (category_id)<br/>WHERE tbl_item.user_id='$user_id'<br/>AND tbl_item.date >= '$startDate' AND tbl_item.date <= '$endDate'<br/>GROUP BY tbl_category.description<br/>ORDER BY tbl_category.description ASC;|Provides totals for given user within specified dates|
+|SELECT description, coalesce(total.amount,0)<br/>FROM tbl_category<br/>LEFT JOIN<br/>	(SELECT category_id, sum(amount) AS 'amount'<br/>	FROM tbl_item<br/>	WHERE user_id='$user_id'<br/>	GROUP BY category_id) total<br/>USING (category_id);|Totals up all expenses for a given user, including unused categories(this is needed for comparisons!)|
 
 
 8.For each file you described in parts 3 and 4 above, list the data variables that will be stored in and/or retrieved from the $_SESSION array.
