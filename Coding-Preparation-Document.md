@@ -44,12 +44,24 @@ Please fill in all parts of this document ideally before you begin coding:
 1.List any functionality you intend to provide additional to that listed above 
 
 2.List or sketch (just little boxes will do – just give each one a name so you can refer to it below) the individual screens you will provide in your site. Make sure that you have the necessary screens for all of the functionality required.
+dataEntry
+firstPage
+home
+myData
+myDataAll
+myDataCalendar
+myDataGoals
+myDataGraphs
+myGoal
+signup
+targets
 
 3.In the table below, list all the screens you are building, as named above. For each screen, give the name of the file which will produce the html for that screen. In the third column state whether the file is self-processing (i.e. it contains a form whose action is itself; it processes its own POST data), stand-alone processing (i.e. it is the ‘action’ of some other file; it processes POST data from a form generated in another file) or non-processing (i.e. it only generates html; it does not process POST data). For those files that process data, state the name of the file(s) for whose form(s) it serves as the action. Before trying to fill out this table, it may help to make a simple sketch of the relationships between files.
     
 |Screen|File name|File type (self-ref, stand-alone processing or non-processing)|Processes form data from which file(s)|
-|:---------|:---------|:---------:|:---------|
-|Screen|File name|Self processing|Other file|
+|:--------------|:--------------|:-------------:|:--------------|
+|Screen         |File name      |Self processing|Other file     |
+|               |               |               |               |
 
 4.List any additional utility files (i.e. files that don’t actually produce any screens, but just perform work). Examples are your dbConnect include file and any function libraries. For each listed file, briefly describe its purpose.
 
@@ -58,6 +70,8 @@ Please fill in all parts of this document ideally before you begin coding:
 |connectvars.php    |Contains data required for connecting to database                              |
 |createTables.php   |Creates the tables required for application and populates sample data          |
 |showTables.php     |Shows data that is currently in all tables in a rather raw format for testing  |
+|login.php          |Logs in a user                                                                 |
+|logout.php         |Logs out a user                                                                |
 
 5.In the table below, list each functional element you are going to provide that requires user input (e.g. elements 1, 2, 4, and 5 on the first page of the assignment handout). For each function listed, name the screen(s) the user will see when providing that input. For each screen, list all the input controls on the screen (don’t forget the submit buttons) with their type, name and value properties as they will appear in the generated <input...> tag.
 
