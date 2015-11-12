@@ -59,9 +59,17 @@ targets
 3.In the table below, list all the screens you are building, as named above. For each screen, give the name of the file which will produce the html for that screen. In the third column state whether the file is self-processing (i.e. it contains a form whose action is itself; it processes its own POST data), stand-alone processing (i.e. it is the ‘action’ of some other file; it processes POST data from a form generated in another file) or non-processing (i.e. it only generates html; it does not process POST data). For those files that process data, state the name of the file(s) for whose form(s) it serves as the action. Before trying to fill out this table, it may help to make a simple sketch of the relationships between files.
     
 |Screen|File name|File type (self-ref, stand-alone processing or non-processing)|Processes form data from which file(s)|
-|:--------------|:--------------|:-------------:|:--------------|
-|Screen         |File name      |Self processing|Other file     |
-|               |               |               |               |
+|:--------------|:------------------|:-------------:|:--------------|
+|Data entry     |dataEntry.php      |Self-processing|               |
+|firstPage      |firstPage.php      |Non-processing |               |
+|Home           |home.php           |Non-processing |               |
+|myDataAll      |myDataAll.php      |Non-processing |               |
+|myDataCalendar |myDataCalendar.php |Non-processing |               |
+|myDataGoals    |myDataGoals.php    |Non-processing |               |
+|myDataGraph    |myDataGraphs.php   |Non-processing |               |
+|myGoal         |myGoal.php         |Self-processing|               |
+|Registration   |signup.php         |Self-processing|               |
+|               |targets.php        |Self-processing|               |
 
 4.List any additional utility files (i.e. files that don’t actually produce any screens, but just perform work). Examples are your dbConnect include file and any function libraries. For each listed file, briefly describe its purpose.
 
@@ -96,6 +104,9 @@ targets
 
 |File name    |Variables    |Stored in $_SESSION?|Retrieved from $_SESSION?|
 |:------------|:------------|:------------------:|:-----------------------:|
+|login.php    |user_id      |Yes                 |                         |
+|             |username     |Yes                 |                         |
+|             |image        |Yes                 |                         |
 
 9.For each file you described in parts 3 and 4 above, list all the data validation that you will perform. For each data element, give its local variable name, the name of the file which produces the html for the associated input control, the name of the data element in $_POST (i.e. its associative index in the $_POST array) and the type of validation to be performed. Simply give the php statement you will use to validate, if you wish.
 
